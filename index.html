@@ -28,7 +28,7 @@ progress{width:100%;accent-color:#8b5cf6}
 .bars{display:flex;align-items:flex-end;gap:4px;height:140px;padding-top:20px}
 .bars div{flex:1;background:linear-gradient(#a855f7,#3b82f6);position:relative}.bars span{position:absolute;top:-20px;font-size:11px}
 
-:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}header{top:env(safe-area-inset-top,0px)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b0b18;z-index:10}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0b18"><link rel="apple-touch-icon" href="icon-192.png"></head><body><div id="root"></div><a href="https://play.google.com/store/apps/details?id=com.axlebolt.standoff2" target="_blank" rel="noopener" style="display:block;text-align:center;margin:24px 16px;padding:28px 16px;font-size:28px;border-radius:14px;box-shadow:0 0 24px #7c3aed;background:#4c1d95;color:#fff;font-weight:800;text-decoration:none" onclick="if(/iPhone|iPad/.test(navigator.userAgent))this.href='https://apps.apple.com/app/id1359706682'">Standoff 2 ойынын ашу</a>
+:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}header{top:env(safe-area-inset-top,0px)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0b0b18;z-index:10}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0b18"><link rel="apple-touch-icon" href="icon-192.png"></head><body><div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script>(()=>{const {useState,useEffect,useRef}=React;
 "use strict";
@@ -42,6 +42,8 @@ function load() {
     catch { }
     if (!s?.start)
         s = { start: Date.now(), done: [], history: [] };
+    if (!s.day2)
+        s = { ...s, start: Math.min(s.start, Date.now() - DAY_MS), day2: true };
     return s;
 }
 function useStore() {
